@@ -35,6 +35,12 @@ function MyProfile() {
       </div>
     );
   }
+const handleChange = (e) => {
+  setProfile({
+    ...profile,
+    [e.target.name]: e.target.value,
+  });
+};
 
   const handleSave = () => {
     // Later: save to Appwrite employee table
