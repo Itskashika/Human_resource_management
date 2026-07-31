@@ -41,26 +41,23 @@ export function EmployeeProvider({ children }) {
   //     setLoading(false);
   //   }
   // };
-  const loadCurrentEmployee = async () => {
+ const loadCurrentEmployee = async () => {
   try {
     const user = await authService.getCurrentUser();
 
-    console.log("Logged in Appwrite user:", user);
-
     if (!user) {
-      console.log("No logged-in user found");
       setCurrentEmployee(null);
       return;
     }
 
     const allEmployees = await employeeService.getAllEmployees();
 
-    console.log("All employees:", allEmployees);
+    console.log("Logged in Appwrite user:", user);
+    console.log("Logged in email:", user.email);
+    console.log("Employees from Appwrite:", allEmployees);
 
     const employee = allEmployees.find(
-      (emp) =>
-        emp.email?.trim().toLowerCase() ===
-        user.email?.trim().toLowerCase()
+      (emp) => emp.email?.toLowerCase() === user.email.toLowerCase()
     );
 
     console.log("Matched employee:", employee);
